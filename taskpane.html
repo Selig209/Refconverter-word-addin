@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="UTF-8"/><meta http-equiv="X-UA-Compatible" content="IE=Edge"/><meta name="viewport" content="width=device-width,initial-scale=1"><title>UMaT Reference Converter</title><script src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script><link rel="icon" type="image/x-icon" href="/assets/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        #loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        #app {
+            display: none;
+        }
+        
+        .app-ready #loading {
+            display: none;
+        }
+        
+        .app-ready #app {
+            display: block;
+        }</style><script defer="defer" src="/vendors.js"></script><script defer="defer" src="/taskpane.js"></script></head><body><div id="loading"><div class="spinner"></div><div class="loading-text">Loading UMaT Reference Converter...</div></div><div id="app"></div><script>// Initialize Office.js
+        Office.onReady((info) => {
+            if (info.host === Office.HostType.Word) {
+                console.log('Office.js initialized for Word');
+                // The React app will handle the rest
+            }
+        });</script></body></html>
